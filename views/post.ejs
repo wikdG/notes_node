@@ -1,0 +1,19 @@
+<%- include("partials/header", { pageTitle: post.title }) %>
+
+<article class="single-post">
+  <a class="back-link" href="/">← All posts</a>
+  <time datetime="<%= post.createdAt.toISOString() %>">
+    <%= post.createdAt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) %>
+  </time>
+  <h1><%= post.title %></h1>
+  <div class="post-body"><%= post.body %></div>
+
+  <div class="post-actions">
+    <a class="button button-outline" href="/posts/<%= post.id %>/edit">Edit post</a>
+    <form action="/posts/<%= post.id %>/delete" method="post" onsubmit="return confirm('Delete this post?')">
+      <button class="delete-button" type="submit">Delete</button>
+    </form>
+  </div>
+</article>
+
+<%- include("partials/footer") %>

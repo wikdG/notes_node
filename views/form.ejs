@@ -1,0 +1,26 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<section class="form-page">
+  <a class="back-link" href="/">← All posts</a>
+  <p class="eyebrow">Simple Notes</p>
+  <h1><%= heading %></h1>
+
+  <% if (typeof error !== "undefined") { %>
+    <p class="form-error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form action="<%= action %>" method="post" class="post-form">
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" value="<%= post.title %>" placeholder="A clear, simple title" maxlength="120" required autofocus>
+
+    <label for="body">Your thoughts</label>
+    <textarea id="body" name="body" rows="12" placeholder="Start writing…" required><%= post.body %></textarea>
+
+    <div class="form-actions">
+      <a href="<%= post.id ? `/posts/${post.id}` : "/" %>">Cancel</a>
+      <button class="button" type="submit"><%= post.id ? "Save changes" : "Publish post" %></button>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer") %>
